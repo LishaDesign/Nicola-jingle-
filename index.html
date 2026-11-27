@@ -889,6 +889,18 @@ function checkRem(){var n=new Date(),m=n.getHours()*60+n.getMinutes(),dn=dayNum(
   try{if(window.Notification&&Notification.permission==='granted')new Notification('\uD83C\uDF84 Door '+dn+' is ready!',{body:'Open today\u2019s house in your Christmas village.'})}catch(e){}}
 setInterval(checkRem,15000);
 
+/* ===== stop all music when the app is closed, backgrounded or the screen locks ===== */
+function hardStopAudio(){
+  try{if(SRC){try{SRC.stop()}catch(e){}}}catch(e){}
+  try{if(MG){try{MG.gain.cancelScheduledValues(0);MG.gain.value=0}catch(e){}try{MG.disconnect()}catch(e){}}}catch(e){}
+  try{musicStop(true)}catch(e){}
+  try{if(MA){MA.pause();MA.volume=1;MA.__u=0}}catch(e){}
+  try{if(AC&&AC.state==='running'&&AC.suspend)AC.suspend()}catch(e){}
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)hardStopAudio()});
+window.addEventListener('pagehide',hardStopAudio);
+document.addEventListener('freeze',hardStopAudio);
+
 window.__dw={start:startHouse,seq:function(i,D,T){if(!S0||S0.i!==i)openFor(i,D);seqT(T)},DW:DW,reset:resetOverlay};
 
 frogRest();drRest();bRest();bdRest();catRest();owRest();rbRest();fishRest();foxRest();fliesEnd();setCar(C.car.right,-1,0);setDog(0,1,0);cloudSet(0);
